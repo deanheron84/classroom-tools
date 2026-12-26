@@ -1,0 +1,18 @@
+name: Checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the test browser driver
+        run: npm install --no-save --no-package-lock --prefix checks playwright-core@1.66.1
+      - name: Run the checks
+        run: node checks/run.js
+        env:
+          BROWSER_CHANNEL: chrome # already installed on GitHub's machines
