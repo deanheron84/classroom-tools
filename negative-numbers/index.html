@@ -210,6 +210,7 @@ function nlDir(){ // +1 right, -1 left
   var right=(nl.op==="+")===(nl.b>=0); return right?1:-1;}
 function nlTwoSigns(){return nl.b<0;}
 function nlEnd(){return nl.a+nlDir()*Math.abs(nl.b);}
+function nlOff(){return Math.abs(nlEnd())>20;} // answer would be off the line
 function nlRange(){var m=Math.max(10,Math.abs(nl.a),Math.abs(nlEnd()));return m>10?20:10;}
 // steps: 0 = question, 1 = start shown, (2 = rewrite if two signs), then sign/direction, then one per jump, final = answer
 function nlPlan(){var p=["q","start"];if(nlTwoSigns())p.push("rewrite");p.push("dir");for(var i=1;i<=Math.abs(nl.b);i++)p.push("j"+i);p.push("ans");return p;}
@@ -285,8 +286,8 @@ function nlDraw(){
   $("nl-bneg").checked=nl.b<0;
   $("nl-op-add").setAttribute("aria-pressed",nl.op==="+");$("nl-op-sub").setAttribute("aria-pressed",nl.op==="-");
   $("nl-back").disabled=nl.step===0;$("nl-next").disabled=done;
-  var e=nlEnd();$("nl-warn").textContent=Math.abs(e)>20?"That answer is off the line. Try a smaller number.":"";
-  if(Math.abs(e)>20){$("nl-next").disabled=true;$("nl-play").disabled=true;}else $("nl-play").disabled=done;
+  var off=nlOff();$("nl-warn").textContent=off?"That answer is off the line. Try a smaller number.":"";
+  if(off){$("nl-next").disabled=true;$("nl-play").disabled=true;if(s==="q")$("nl-story").textContent="";}else $("nl-play").disabled=done;
 }
 function hop(from,to,done){
   var tok=document.getElementById("nl-tok");if(!tok){done();return;}
@@ -294,6 +295,7 @@ function hop(from,to,done){
   nl.cancel=tween(420,function(t){var xx=x1+(x2-x1)*t, yy=(Y-30)-Math.sin(Math.PI*t)*h*0.55;tok.setAttribute("transform","translate("+xx+","+yy+")");},done);
 }
 function nlNext(cb){
+  if(nlOff())return; // covers buttons, clicker keys and Enter
   var plan=nlPlan();if(nl.step>=plan.length-1){cb&&cb();return;}
   var nxt=plan[nl.step+1];
   if(nxt[0]==="j"){var j=+nxt.slice(1),d=nlDir();var from=nl.a+d*(j-1);hop(from,from+d,function(){nl.step++;nlDraw();cb&&cb();});}
@@ -304,7 +306,7 @@ function nlPlay(){nlStop();var plan=nlPlan();(function go(){if(nl.step>=nlPlan()
 function nlReset(){nlStop();nl.step=0;nlDraw();}
 function clampA(v){return Math.max(-20,Math.min(20,v));}
 function setA(v){nl.a=clampA(v);nlStop();nl.step=1;nlDraw();sel.value="";}
-function setB(abs,isNeg){abs=Math.max(0,Math.min(20,abs));nl.b=isNeg?-abs:abs;nlReset();sel.value="";}
+function setB(abs,isNeg){abs=Math.max(0,Math.min(20,abs));nl.b=isNeg&&abs?-abs:abs;nlReset();sel.value="";if(isNeg&&!abs)$("nl-warn").textContent="Zero has no sign.";}
 $("nl-a-dn").onclick=function(){setA(nl.a-1);};$("nl-a-up").onclick=function(){setA(nl.a+1);};
 $("nl-b-dn").onclick=function(){setB(Math.abs(nl.b)-1,nl.b<0);};$("nl-b-up").onclick=function(){setB(Math.abs(nl.b)+1,nl.b<0);};
 $("nl-bneg").onchange=function(){setB(Math.abs(nl.b),this.checked);};
@@ -316,7 +318,7 @@ sel.onchange=function(){if(this.value==="")return;var p=nlPresets[+this.value];n
 function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function rand(level){var a,op,b,e;do{
   if(level===1){a=ri(-8,-1);op=Math.random()<.5?"+":"-";b=ri(1,8);}
-  else if(level===2){a=ri(-8,8);op="+";b=-ri(1,8);if(Math.random()<.3){op="-";b=ri(1,8);}}
+  else if(level===2){a=ri(-8,8);op="+";b=-ri(1,8);}
   else{a=ri(-8,8);op="-";b=-ri(1,8);}
   e=a+((op==="+")===(b>=0)?1:-1)*Math.abs(b);}while(Math.abs(e)>10||(a===0));
   nl.a=a;nl.op=op;nl.b=b;sel.value="";nlReset();}
@@ -383,12 +385,14 @@ function thDraw(){
   $("th-story").innerHTML=s;
   $("th-a").textContent=fmt(th.a);$("th-b").textContent=th.b;
   $("th-up").setAttribute("aria-pressed",th.dir>0);$("th-down").setAttribute("aria-pressed",th.dir<0);
-  var off=Math.abs(end)>10;$("th-warn").textContent=off?"That goes off the thermometer (−10°C to 10°C). Try a smaller change.":"";
+  var off=thOff();$("th-warn").textContent=off?"That goes off the thermometer (−10°C to 10°C). Try a smaller change.":"";
   $("th-back").disabled=th.step===0;$("th-next").disabled=done||off;$("th-play").disabled=done||off;
 }
 function thAnimTo(target,cb){var from=th.shown;var m=document.getElementById("th-merc");
   th.cancel=tween(380,function(t){var v=from+(target-from)*t;m.setAttribute("y",ty(v));m.setAttribute("height",(BOT+60)-ty(v));},function(){th.shown=target;cb&&cb();});}
+function thOff(){return Math.abs(thEnd())>10;} // answer would be off the thermometer
 function thNext(cb){
+  if(thOff())return; // covers buttons, clicker keys and Enter
   if(th.step>th.b){cb&&cb();return;}
   if(th.step===0){th.step=1;th.shown=th.a;thDraw();cb&&cb();return;}
   if(th.step<=th.b){var tgt=th.a+th.dir*th.step;thAnimTo(tgt,function(){th.step++;if(th.step===th.b+1){}thDraw();cb&&cb();});}
@@ -412,15 +416,38 @@ var current="number-line";
 function show(name){if(!views[name])name="number-line";current=name;for(var k in views){var on=k===name;$(views[k][0]).hidden=!on;$(views[k][1]).setAttribute("aria-selected",on);}}
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-view");try{history.replaceState(null,"","#"+v);}catch(e){location.hash=v;}show(v);};});
 window.addEventListener("hashchange",function(){show(location.hash.slice(1));});
+/* Clickers send Page Up/Down or arrow keys. A control clicked or tapped keeps focus, so those keys must still
+   step the slides. A control reached with Tab keeps its normal keys (arrows/Space); Page Up/Down always step. */
+var viaPointer=false,spaceUsed=false;
+document.addEventListener("pointerdown",function(){viaPointer=true;},true);
 document.addEventListener("keydown",function(e){
-  var tg=e.target&&e.target.tagName;if(tg==="SELECT"||tg==="INPUT")return;
-  var isLine=current==="number-line";
-  if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();if(isLine){nlStop();nlNext();}else{thStop();thNext();}}
-  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();if(isLine)$("nl-back").click();else thBack();}
+  if(e.key==="Tab"){viaPointer=false;return;}
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var tg=e.target&&e.target.tagName,isLine=current==="number-line";
+  var field=tg==="SELECT"||tg==="INPUT";
+  var page=e.key==="PageDown"||e.key==="PageUp";
+  var native=!viaPointer&&!page&&(tg==="SELECT"||(e.key===" "&&(tg==="INPUT"||tg==="BUTTON")));
+  var fwd=e.key==="ArrowRight"||e.key==="PageDown"||e.key===" ";
+  var back=e.key==="ArrowLeft"||e.key==="PageUp";
+  if(fwd||back){
+    if(native)return;
+    e.preventDefault();
+    if(e.key===" ")spaceUsed=true;
+    if(fwd){if(isLine){nlStop();nlNext();}else{thStop();thNext();}}
+    else if(isLine)$("nl-back").click();else thBack();
+  }
+  else if(field)return;
   else if(e.key==="Enter"&&tg!=="BUTTON"){e.preventDefault();isLine?nlPlay():thPlay();}
   else if(e.key==="r"||e.key==="R"){isLine?nlReset():thReset();}
 });
-$("fs").onclick=function(){var d=document.documentElement;try{var p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(p&&p.catch)p.catch(function(){});}catch(e){}};
+// some browsers press a button or tick box when Space is released
+document.addEventListener("keyup",function(e){if(e.key===" "&&spaceUsed){e.preventDefault();spaceUsed=false;}});
+
+var fsBtn=$("fs");
+function fsOn(){return document.fullscreenElement||document.webkitFullscreenElement;}
+fsBtn.onclick=function(){var d=document.documentElement;try{var p=fsOn()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(p&&p.catch)p.catch(function(){});}catch(e){}};
+function fsLabel(){fsBtn.textContent=fsOn()?"⛶ Exit full screen":"⛶ Full screen";fsBtn.title=fsOn()?"Exit full screen":"Full screen";}
+document.addEventListener("fullscreenchange",fsLabel);document.addEventListener("webkitfullscreenchange",fsLabel);
 
 show(location.hash.slice(1)||"number-line");
 nlDraw();thReset();
