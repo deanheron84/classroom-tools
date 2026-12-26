@@ -14,7 +14,7 @@ header p{margin:6px 0 0;font-size:clamp(15px,1.6vw,24px);opacity:.85}
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:clamp(16px,3vw,48px);max-width:1600px;margin:0 auto;padding:clamp(16px,3vw,48px)}
 main:has(article:only-child){max-width:900px}
 article{background:#fff;border:2px solid #9DB7D6;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-article img{width:100%;height:auto;display:block;border-bottom:2px solid #9DB7D6}
+article img,article .pic{width:100%;height:auto;display:block;border-bottom:2px solid #9DB7D6}
 .txt{padding:clamp(16px,2vw,32px);display:flex;flex-direction:column;gap:12px}
 h2{margin:0;font-size:clamp(22px,2.4vw,38px)}
 .txt p{margin:0;font-size:clamp(16px,1.5vw,24px)}
@@ -33,6 +33,15 @@ footer{text-align:center;font-size:14px;color:#4A5C80;padding:0 16px 24px}
       <p>Number line and thermometer for adding and subtracting negatives.</p>
       <a class="open" href="negative-numbers/" aria-label="Open Negative numbers">Open ▶</a>
       <small>Version 1.1 · last updated 26 December 2026</small>
+    </div>
+  </article>
+  <article>
+    <svg class="pic" viewBox="0 0 900 346" role="img" aria-label="A countdown clock showing 5 minutes"><rect width="900" height="346" fill="#002060"/><circle cx="450" cy="173" r="128" fill="none" stroke="#3D85C6" stroke-width="22"/><path d="M450 45a128 128 0 0 1 128 128" fill="none" stroke="#E67E22" stroke-width="22"/><text x="450" y="199" text-anchor="middle" font-family="Lexend,Calibri,Arial,sans-serif" font-weight="700" font-size="72" fill="#fff">5:00</text></svg>
+    <div class="txt">
+      <h2>Slides timer</h2>
+      <p>A countdown you can drop onto any Google Slide.</p>
+      <a class="open" href="https://github.com/deanheron84/classroom-tools/tree/main/slides-timer" aria-label="Open the Slides timer set-up guide">Open ▶</a>
+      <small>Opens the set-up guide · Version 2.4 · last updated 26 December 2026</small>
     </div>
   </article>
 </main>
