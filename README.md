@@ -9,6 +9,7 @@ Free interactive teaching tools, published with GitHub Pages.
 | Tool | What it does | Version | Last updated |
 |---|---|---|---|
 | [Negative numbers](negative-numbers/) | Number line and thermometer for Year 7: start, sign, jumps. 29 lesson questions, 7 temperature questions and random questions at three levels. | 1.1 | 26 December 2026 |
+| [Slides timer](slides-timer/README.md) | A "⏱ Timer" menu for Google Slides that puts a countdown video on a slide. Needs the timer videos in your own Google Drive. | 2.4 | 26 December 2026 |
 
 When a tool changes, update its version and date here and on the front page (`index.html`).
 
