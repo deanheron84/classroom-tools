@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Slides Countdown Timer",
+  "version": "1.0.0",
+  "description": "Turns a text box like 'Timer 5:00' in Google Slides into a live countdown while presenting.",
+  "content_scripts": [{
+    "matches": ["https://docs.google.com/presentation/*"],
+    "js": ["timer.js"],
+    "all_frames": true,
+    "match_about_blank": true,
+    "run_at": "document_idle"
+  }]
+}
