@@ -1,5 +1,5 @@
 /**
- * ⏱ Timer menu for Google Slides  (v2.2, 26 Dec 2026)
+ * ⏱ Timer menu for Google Slides  (v2.3, 26 Dec 2026)
  * Adds a "⏱ Timer" menu to put a countdown timer on a slide (corner or full screen)
  * and set how long it runs by typing, e.g. "3min", "90s" or "2:30".
  * Needs: "Slides Timer - Corner.mp4" and "Slides Timer - Full Screen.mp4" in your Google Drive,
@@ -75,6 +75,7 @@ function showPicker() {
 
 function setDuration(text) {
   const secs = parseDuration_(text);
+  if (secs < 0) throw new Error('Seconds only go up to 59. For example, type 3:15 rather than 2:75.');
   if (!secs) throw new Error('Sorry, I didn\'t understand "' + text + '". Try 3min, 90s or 2:30.');
   if (secs > TIMER_LENGTH) throw new Error('The longest timer is 10min.');
   const ids = timersOnSlide_(currentSlide_());
@@ -88,11 +89,11 @@ function setDuration(text) {
 function parseDuration_(text) {
   const t = String(text || '').toLowerCase().replace(/\s+/g, '');
   let m;
-  if ((m = t.match(/^(\d{1,2}):(\d{1,2})$/))) return +m[1] * 60 + +m[2];
+  if ((m = t.match(/^(\d{1,2}):(\d{1,2})$/))) return +m[2] > 59 ? -1 : +m[1] * 60 + +m[2];
   if ((m = t.match(/^(\d+(?:\.\d+)?)$/))) return Math.round(+m[1] * 60);           // plain number = minutes
   if ((m = t.match(/^(\d+)(?:s|sec|secs|second|seconds)$/))) return +m[1];
   if ((m = t.match(/^(\d+(?:\.\d+)?)(?:m|min|mins|minute|minutes)(?:(\d+)(?:s|sec|secs|second|seconds)?)?$/)))
-    return Math.round(+m[1] * 60) + (m[2] ? +m[2] : 0);
+    return m[2] && +m[2] > 59 ? -1 : Math.round(+m[1] * 60) + (m[2] ? +m[2] : 0);
   return 0;
 }
 

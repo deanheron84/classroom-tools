@@ -19,13 +19,17 @@ Two 10-minute videos in your Google Drive, with these exact names (they are not 
 ## Use
 
 1. **⏱ Timer → Add corner timer** or **Add full-screen timer**. It starts at 5 minutes.
-2. **⏱ Timer → Set how long…** and type, for example, `3min`, `90s` or `2:30` (up to 10 minutes).
+2. **⏱ Timer → Set how long…** and type, for example, `5`, `5:00`, `0:30` or `90s` (up to 10 minutes). Seconds above 59 are rejected.
 3. Present. The video plays automatically.
 
 ## Optional: fixed file IDs
 
 If you have more than one copy of a video, list the file IDs in the settings block at the top of the code.
 A file ID is the long part of a Drive link between `/d/` and `/view`. Keep your own IDs out of this public repo.
+
+## Chrome add-on
+
+[`chrome-add-on/`](chrome-add-on/) (v1.1) counts down a text box such as `Timer 5:00` while presenting. Its README has the set-up steps.
 
 ## Older versions
 
