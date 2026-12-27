@@ -22,7 +22,12 @@ h2{margin:0;font-size:clamp(22px,2.4vw,38px)}
 .open:focus-visible{outline:4px solid #E67E22;outline-offset:3px}
 small{color:#4A5C80;font-size:clamp(13px,1vw,17px)}
 footer{text-align:center;font-size:14px;color:#4A5C80;padding:0 16px 24px}
-</style></head>
+</style><link rel="apple-touch-icon" href="images/icon-180.png">
+<script>
+/* Offline app: after one visit online the tools open with no internet. Skipped for a downloaded file. */
+if(location.protocol==="https:"||location.hostname==="localhost"){const l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.append(l);if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</head>
 <body>
 <header><h1>Classroom Tools</h1><p>Free tools for the projector, ready to use.</p></header>
 <main>
@@ -45,5 +50,5 @@ footer{text-align:center;font-size:14px;color:#4A5C80;padding:0 16px 24px}
     </div>
   </article>
 </main>
-<footer>Works on a phone, laptop or projector. © 2026 deanheron84, all rights reserved.</footer>
+<footer>Works on a phone, laptop or projector. After one visit online, Negative numbers also opens with no internet. © 2026 deanheron84, all rights reserved.</footer>
 </body></html>

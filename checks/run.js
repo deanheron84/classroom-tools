@@ -105,6 +105,36 @@ async function links() {
   return bad;
 }
 
+// Serve the site, visit once, stop the server, and open every saved page again.
+async function offline(browser) {
+  const bad = [];
+  const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+  const server = require("http").createServer((req, res) => {
+    let file = path.join(root, decodeURI(req.url.split("?")[0]));
+    if (file.endsWith(path.sep)) file += "index.html";
+    if (!file.startsWith(root) || !fs.existsSync(file)) { res.statusCode = 404; return res.end(); }
+    res.setHeader("content-type", types[path.extname(file)] || "application/octet-stream");
+    res.end(fs.readFileSync(file));
+  });
+  await new Promise(r => server.listen(0, r));
+  const url = `http://localhost:${server.address().port}/`;
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(url);
+    await page.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(no, 10000, new Error("offline copy was not saved")))]));
+    server.closeAllConnections();
+    await new Promise(r => server.close(r));
+    for (const [place, title] of [["", "Classroom Tools"], ["negative-numbers/#thermometer", "Negative Numbers Toolkit"]]) {
+      await page.goto(url + place);
+      if (await page.title() !== title) bad.push(`"${title}" did not open without the internet`);
+    }
+  } catch (e) { bad.push(e.message.split("\n")[0]); }
+  await context.close();
+  server.close(() => {});
+  return bad;
+}
+
 function safe() {
   const bad = [];
   for (const file of files) {
@@ -125,6 +155,7 @@ function safe() {
   const results = [
     ["Lesson questions give the right answer", await answers(browser)],
     ["Pages open with no errors (projector and phone)", await pages(browser)],
+    ["Pages open without the internet after one visit", await offline(browser)],
     ["All links work", await links()],
     ["Safe to publish (size, emails, documents)", safe()],
   ];

@@ -15,6 +15,10 @@ When a tool changes, update its version and date here and on the front page (`in
 
 ## Using a tool without the internet
 
+**Easiest:** open the [website](https://deanheron84.github.io/classroom-tools/) once while online. After that it opens with no internet on the same device and browser. To give it its own icon, choose **Install** (Chrome or Edge) or **Share → Add to Home Screen** (iPhone or iPad). When you are online it always loads the newest version. The Slides timer still needs the internet, because Google Slides does.
+
+**On a computer that has never opened it:**
+
 1. Open [the Negative numbers file](negative-numbers/index.html) on GitHub.
 2. Press the **Download raw file** button (a down arrow, top right of the file).
 3. Double-click the downloaded file. It opens in your browser and works with no connection, font included.
