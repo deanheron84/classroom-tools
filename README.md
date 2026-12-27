@@ -8,7 +8,7 @@ Free interactive teaching tools, published with GitHub Pages.
 
 | Tool | What it does | Version | Last updated |
 |---|---|---|---|
-| [Negative numbers](negative-numbers/) | Number line and thermometer for Year 7: start, sign, jumps. 29 lesson questions, 7 temperature questions and random questions at three levels. | 1.1 | 26 December 2026 |
+| [Negative numbers](negative-numbers/) | Number line and thermometer for Year 7: start, sign, jumps. 29 lesson questions, 7 temperature questions and random questions at three levels. Saves the thermometer as a picture for a slide. | 1.2 | 27 December 2026 |
 | [Slides timer](slides-timer/README.md) | A "⏱ Timer" menu for Google Slides that puts a countdown video on a slide. Needs the timer videos in your own Google Drive. | 2.4 | 26 December 2026 |
 
 When a tool changes, update its version and date here and on the front page (`index.html`).
@@ -29,7 +29,8 @@ When a tool changes, update its version and date here and on the front page (`in
 
 | Version | Date | What it was | Copy |
 |---|---|---|---|
-| 1.1 | 26 December 2026 | Clicker and answer fixes, phone layout, built-in font | [current](negative-numbers/index.html) |
+| 1.2 | 27 December 2026 | Opens with no internet, saves the thermometer as a picture | [current](negative-numbers/index.html) |
+| 1.1 | 26 December 2026 | Clicker and answer fixes, phone layout, built-in font | [version 1.1](https://github.com/deanheron84/classroom-tools/blob/430564c/negative-numbers/index.html) |
 | 1.0 | 8 November 2026 | First release | [version 1.0](https://github.com/deanheron84/classroom-tools/blob/3504198/negative-numbers/index.html) |
 
 **To put the website back:** open the [merged pull requests](https://github.com/deanheron84/classroom-tools/pulls?q=is%3Apr+is%3Amerged), choose the change you want to undo, press **Revert**, then merge the pull request it makes. The website updates a few minutes later.

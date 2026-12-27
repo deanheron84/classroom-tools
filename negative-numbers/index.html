@@ -203,6 +203,7 @@ if(location.protocol==="https:"||location.hostname==="localhost"){const l=docume
         <button class="btn primary" id="th-next">Next degree ▶</button>
         <button class="btn go" id="th-play">Play all</button>
         <button class="btn" id="th-reset">Reset</button>
+        <button class="btn" id="th-save">Save as a picture</button>
       </div>
       <div class="hint" style="text-align:left">Tip: tap the scale to set the start. A thermometer is a number line standing up.</div>
     </div>
@@ -466,6 +467,16 @@ $("th-a-dn").onclick=function(){thSetA(th.a-1);};$("th-a-up").onclick=function()
 $("th-b-dn").onclick=function(){th.b=Math.max(0,th.b-1);custom();thReset();};$("th-b-up").onclick=function(){th.b=Math.min(20,th.b+1);custom();thReset();};
 $("th-up").onclick=function(){th.dir=1;custom();thReset();};$("th-down").onclick=function(){th.dir=-1;custom();thReset();};
 $("th-next").onclick=function(){thStop();thNext();};$("th-back").onclick=thBack;$("th-play").onclick=thPlay;$("th-reset").onclick=thReset;
+/* Save the thermometer as shown, with a see-through background, to drop onto a slide. */
+$("th-save").onclick=function(){
+  var copy=TS.cloneNode(true),from=TS.querySelectorAll("*"),to=copy.querySelectorAll("*"),W=1280,H=2560;
+  for(var i=0;i<from.length;i++){var s=getComputedStyle(from[i]);["fill","stroke","stroke-width","font-size","font-weight","opacity","text-anchor","dominant-baseline"].forEach(function(k){to[i].style.setProperty(k,s.getPropertyValue(k));});if(from[i].tagName==="text")to[i].style.fontFamily="Calibri, Arial, sans-serif";}
+  copy.setAttribute("xmlns","http://www.w3.org/2000/svg");copy.setAttribute("viewBox","0 4 320 640");copy.setAttribute("width",W);copy.setAttribute("height",H);
+  var im=new Image();
+  im.onload=function(){var c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(im,0,0,W,H);
+    c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Thermometer_"+(th.shown>0?"+":"")+th.shown+"C.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},5000);});};
+  im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(copy));
+};
 tsel.onchange=function(){var p=thPresets[+this.value];thScn=p;th.a=p[2];th.dir=p[3];th.b=p[4];if(p[0]==="Your own")custom();thReset();};
 
 /* ================= TABS, KEYS, FULL SCREEN ================= */
